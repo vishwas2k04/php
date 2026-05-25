@@ -1,0 +1,2002 @@
+A1(Enum)
+-------------------------------------------------------------------------------------------------------------
+import java.util.*;
+enum Ones
+{
+    ZERO(0,"Zero"),ONE(1,"One"),TWO(2,"Two"),
+    THREE(3,"Three"),FOUR(4,"Four"),FIVE(5,"Five"),
+    SIX(6,"Six"),SEVEN(7,"Seven"),EIGHT(8,"Eight"),
+    NINE(9,"Nine"),TEN(10,"Ten"),ELEVEN(11,"Eleven"),
+    TWELVE(12,"Twelve"),THIRTEEN(13,"Thirteen"),FOURTEEN(14,"Fourteen"),
+    FIFTEEN(15,"Fifteen"),SIXTEEN(16,"Sixteen"),SEVENTEEN(17,"Seventeen"),
+    EIGHTEEN(18,"Eighteen"),NINETEEN(19,"Nineteen");
+    
+    private int value=0;
+    private String word=" ";
+    
+    Ones(int value,String word)
+    {
+        this.value=value;
+        this.word=word;
+    }
+    public int getValue()
+    {
+        return value;
+    }
+    public String getWord()
+    {
+        return word;
+    }
+    public static String getWordByValue(int number)
+    {
+        for(Ones o:Ones.values())
+        {
+            if(o.getValue()==number)
+            {
+                return o.getWord();
+            }
+        }
+        return " ";
+    }
+}
+enum Tens
+{
+    TWENTY(20,"Twenty"),THIRTY(30,"Thirty"),FOURTY(40,"Fourty"),FIFTY(50,"Fifty"),
+    SIXTY(60,"Sixty"),SEVENTY(70,"Seventy"),EIGHTY(80,"Eighty"),NINTY(90,"Ninty");
+    
+    private int value=0;
+    private String word=" ";
+    
+    Tens(int value,String word)
+    {
+        this.value=value;
+        this.word=word;
+    }
+    public int getValue()
+    {
+        return value;
+    }
+    public String getWord()
+    {
+        return word;
+    }
+    public static String getWordByValue(int number)
+    {
+        for(Tens t:Tens.values())
+        {
+            if(t.getValue()==number)
+            {
+                return t.getWord();
+            }
+        }
+        return " ";
+    }
+}
+public class A1
+{
+    public static String convert(int number)
+    {
+        if(number==0)
+            return Ones.ZERO.getWord();
+        
+        String result="";
+        
+        if(number>=1000)
+        {
+            result+=convert(number/1000)+" Thousand ";
+            number%=1000;
+        }
+        if(number>=100)
+        {
+            result+=Ones.getWordByValue(number/100)+" Hundred ";
+            number%=100;
+        }
+        if(number>=20)
+        {
+            result+=Tens.getWordByValue((number/10)*10)+" ";
+            number%=10;
+        }
+        if(number>0)
+        {
+            result+=Ones.getWordByValue(number);
+        }
+        return result;
+    }
+    
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter a number (0-999999):");
+        int num=sc.nextInt();
+        if(num<0||num>99999)
+            System.out.println("Number out of range...");
+        else
+            System.out.println("In Words:"+convert(num));
+        
+        sc.close();
+    
+    }
+}
+
+
+
+
+A2
+import java.util.*;
+
+public class A2 
+{
+    public static void main(String args[])
+    {
+        int i,n,count=1,slarge,ssmall;
+        Scanner data=new Scanner(System.in);
+        System.out.println("Enter the size of the array:");
+        n=data.nextInt();
+        if(n<3)
+        {
+            System.out.println("Enter the array with atleast 3 elements.");
+            return;
+        }
+        Integer a[]=new Integer[n];
+        System.out.println("Enter any "+n+" elements:");
+        for(i=0;i<n;i++)
+        {
+            a[i]=data.nextInt();
+            if(i>0 && a[i]==a[i-1])
+                count++;
+            
+        }
+        if(count==n)
+        {
+            System.out.println("Array values must be unique.");
+            System.exit(0);
+        }
+        else
+        {
+            Arrays.sort(a);
+            ssmall=a[1];
+            slarge=a[a.length-2];
+            System.out.println("Second Largest Element:"+slarge);
+            System.out.println("Second Smallest Element:"+ssmall);
+        }
+    }
+    
+}
+A3.java
+--------------------------------------------------------------------------------------------------------------------------
+import java.util.*;
+public class A3 {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<Integer> list = new ArrayList<Integer>();
+
+        int choice, n, z;
+
+        do {
+
+            System.out.println("\nMain Menu");
+            System.out.println("-----------------");
+            System.out.println("1.Add elements");
+            System.out.println("2.Sorting elements");
+            System.out.println("3.Replace an element");
+            System.out.println("4.Remove an element");
+            System.out.println("5.Display all elements");
+            System.out.println("6.Add element between two elements");
+            System.out.println("7.Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                // ADD
+                case 1:
+
+                    System.out.print("Enter a number to add: ");
+                    n = sc.nextInt();
+
+                    list.add(n);
+
+                    break;
+
+                // SORT
+                case 2:
+
+                    Collections.sort(list);
+
+                    System.out.println("Sorted List:");
+
+                    for (int x : list) {
+                        System.out.println(x);
+                    }
+
+                    break;
+
+                // REPLACE
+                case 3:
+
+                    System.out.print("Enter value to replace: ");
+                    n = sc.nextInt();
+
+                    if (list.contains(n)) {
+
+                        System.out.print("Enter new value: ");
+                        z = sc.nextInt();
+
+                        int index = list.indexOf(n);
+
+                        list.set(index, z);
+
+                        System.out.println("Replacement Complete");
+
+                    } else {
+
+                        System.out.println("Value Not Found");
+                    }
+
+                    break;
+
+                // REMOVE
+                case 4:
+
+                    System.out.print("Enter element to remove: ");
+                    n = sc.nextInt();
+
+                    if (list.contains(n)) {
+
+                        list.remove((Integer) n);
+
+                        System.out.println("Element Removed");
+
+                    } else {
+
+                        System.out.println("Value Not Found");
+                    }
+
+                    break;
+
+                // DISPLAY
+                case 5:
+
+                    if (list.isEmpty()) {
+
+                        System.out.println("List is Empty");
+
+                    } else {
+
+                        System.out.println("List Elements:");
+
+                        for (int x : list) {
+                            System.out.println(x);
+                        }
+                    }
+
+                    break;
+
+                // ADD BETWEEN TWO ELEMENTS
+                case 6:
+
+                    int num, num1, num2;
+
+                    System.out.print("Enter element to add: ");
+                    num = sc.nextInt();
+
+                    System.out.print("Enter first element: ");
+                    num1 = sc.nextInt();
+
+                    System.out.print("Enter second element: ");
+                    num2 = sc.nextInt();
+
+                    if (list.contains(num1) && list.contains(num2)) {
+
+                        int p1 = list.indexOf(num1);
+                        int p2 = list.indexOf(num2);
+
+                        if (p2 - p1 == 1) {
+
+                            list.add(p1 + 1, num);
+
+                            System.out.println("Item Added");
+
+                        } else {
+
+                            System.out.println("Numbers are not successive");
+                        }
+
+                    } else {
+
+                        System.out.println("Elements not found");
+                    }
+
+                    break;
+
+                // EXIT
+                case 7:
+
+                    System.out.println("Exiting...");
+                    break;
+
+                default:
+
+                    System.out.println("Wrong Choice");
+            }
+
+        } while (choice != 7);
+    }
+}
+A4
+import java.util.Scanner;
+public class A4 {
+    private static String toggleCharacters(String str)
+    {
+        StringBuilder result=new StringBuilder();
+        for (int i=0;i<str.length();i++)
+        {
+            char ch=str.charAt(i);
+            if(Character.isUpperCase(ch))
+            {
+                result.append(Character.toLowerCase(ch));
+            }
+            else if(Character.isLowerCase(ch))
+            {
+                result.append(Character.toUpperCase(ch));
+            }
+            else
+            {
+                result.append(ch);
+            }
+        }
+        return result.toString();
+    }
+    private static String swapCharacters(String str)
+    {
+        StringBuilder result=new StringBuilder();
+        String[] words=str.split("\\s+");
+        for(String word:words)
+        {
+            if(word.length()%2==0)
+            {
+                for(int i=0;i<word.length()-1;i+=2)
+                {
+                    char temp=word.charAt(i);
+                    result.append(word.charAt(i+1));
+                    result.append(temp);
+                }
+                result.append(" ");
+            }
+        }
+        return result.toString().trim();
+    }
+    public static void main(String[] args)
+    {
+        Scanner scanner=new Scanner(System.in);
+        System.out.print("Enter a string:");
+        String data=scanner.nextLine();
+        
+        String toggle=toggleCharacters(data);
+        System.out.println("Toggled String:"+toggle);
+        
+        String swap=swapCharacters(data);
+        System.out.println("Swapped String:"+swap);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+Index.html
+<html>
+    <head>
+        <title>Voting</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+             <style>
+                table
+                {
+                    background-color: aqua;
+                    width:200px;
+                    margin-top:100px;
+                    margin-left:auto;
+                    margin-right: auto;
+                    border:solid 2px;
+                }
+                td
+                {
+                    padding: 5px;
+                    spacing:5px;
+                }
+        </style>
+    </head>
+    <body>
+       
+                <form method="post" action="voting">
+                    <table>
+                        <tr>
+                            <td>Name:</td><!-- comment -->
+                            <td><input type="text" name="uname"></td>
+                        </tr>
+                        
+                        <tr>
+                        <td>Age:</td>
+                        <td><input type="text" name="age"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="submit" name="btn" value="Check Eligiblity">
+                        </tr>
+                    </table>
+                </form>
+    </body>
+</html>
+
+Voting.java
+package com;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+/**
+ *
+ * @author Dell
+ */
+@WebServlet(name = "voting", urlPatterns = {"/voting"})
+public class voting extends HttpServlet {
+
+    /**
+     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
+     * methods.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        try (PrintWriter out = response.getWriter()) {
+            /* TODO output your page here. You may use following sample code. */
+            out.println("<!DOCTYPE html>");
+            out.println("<html>");
+            out.println("<head>");
+            out.println("<title>Voting Eligiblity Checking</title>");
+            out.println("</head>");
+            out.println("<body>");
+            String name=request.getParameter("uname");
+            int age=Integer.parseInt(request.getParameter("age"));
+            if(age>18)
+            {
+                out.println("<h3 style=\"color:green\">"+name+" you are eligible to vote <h3>");
+            }
+            else{
+                out.println("<h3 style=\"color:red\">"+name+" you are not eligible to vote <h3>");
+            }
+            out.println("<a href=\"index.html\">Home<a>");
+            out.println("</body>");
+            out.println("</html>");
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+Index.html
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div>TODO write content</div>
+    </body>
+</html>
+
+Fir.jsp
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>Fibonacci series & Prime number</title>
+    </head>
+    <body>
+        <h1>Fibonacci Series</h1>
+        <% 
+            int a=0,b=1,c,i;
+            for(i=1;i<10;i++)
+            {
+            c=a+b;
+            out.println(c+"&nbsp;&nbsp");
+            a=b;
+            b=c;
+        }
+        %>
+        <h3>Prime Number</h3><!-- comment -->
+        <%
+            int ct=0,n=0,k=1,j=1;
+            while(n<=10)
+            {
+                j=1;
+                ct=0;
+                while(j<=k)
+                {
+                    if(k%j==0)
+                    {
+                        ct++;
+                    }
+                    j++;
+                }
+                if(ct==2)
+                {
+                    out.println(k+"&nbsp;&nbsp");
+                    n++;
+                }
+                k++;
+            }
+        %>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+Cart.jsp
+<html>
+<title>Cart Example</title>
+</head>
+<body>
+<h1> Online Shopping</h1>
+<%@ page import="java.util.*" %>
+<%@ page import="com.item" %>
+<%
+ArrayList<item> cart;
+if(request.getSession().getAttribute("cart")==null)
+{
+	cart=new ArrayList<item>();
+	request.getSession().setAttribute("cart", cart);
+}
+else
+{
+	cart=(ArrayList<item>)request.getSession().getAttribute("cart");
+}
+%>
+<table border=5 cellspacing=10 cellpadding=10 cols=4 bgcolor="ivory">
+
+<tr>
+<td>
+<form method="get">
+Coco-cola<br>
+<input type="hidden" value="coak" name="itemname">
+Price+:Rs. 50<br>
+<input type="hidden" value="50" name="price">
+Quantity: <input type="text" name="qty"><br> <br>
+<input type="submit" name="btn1" value="Add">
+<input type="submit" name="btn2" value="Remove">
+</form>
+</td>
+
+<td>
+<form method="get">
+Pepsi <br>
+<input type="hidden" value="Pepsi" name="itemname">
+Price:Rs. 45<br>
+<input type="hidden" value="45" name="price">
+Quantity: <input type="text" name="qty"><br><br>
+<input type="submit" name="btn1" value="Add">
+<input type="submit" name="btn2" value="Remove">
+</form>
+</td>
+
+<td>
+<form method="get">
+Mirinda<br>
+<input type="hidden" value="mirinda" name="itemname">
+Price:Rs. 30<br>
+<input type="hidden" value="30" name="price">
+Quantity: <input type="text" name="qty"><br> <br>
+<input type="submit" name="btn1" value="Add">
+<input type="submit" name="btn2" value="Remove">
+</form>
+</td>
+
+<td>
+<form method="get">
+Mountain-Dew <br>
+<input type="hidden" value="dew" name="itemname">
+Price:Rs. 25<br>
+<input type="hidden" value="25" name="price">
+Quantity: <input type="text" name="qty"><br> <br>
+<input type="submit" name="btn1" value="Add"> 
+<input type="submit" name="btn2" value="Remove">
+</form>
+</td>
+</tr>
+</table>
+	<%
+		if(request.getParameter("btn1")!=null)
+		{
+			int qty=Integer.parseInt(request.getParameter("qty"));
+			System.out.println(qty);
+			if(qty<0)
+				out.println("Please Enter valid Quantity");
+			else
+			{
+				item itm;
+				String iname=request.getParameter("itemname");
+				boolean found=false;
+				for(int i=0;i<cart.size();i++)
+				{
+					itm= cart.get(i);
+					if(itm.getItemname().equals(iname))
+					{
+						itm.setQty(itm.getQty()+qty);
+out.println("<h1> Item added the Cart </h1>");
+						found=true;
+						break;
+					}
+				}
+				if(!found)
+				{
+Double price=Double.parseDouble(request.getParameter("price"));
+					itm=new item(iname,qty,price);
+					cart.add(itm);
+out.println("<h1> Item added the Cart </h1>");
+	
+				}				
+			}
+		}
+	if(request.getParameter("btn2")!=null)
+	{
+			item itm;
+			String iname=request.getParameter("itemname");
+			for(int i=0;i<cart.size();i++)
+			{
+				itm= cart.get(i);
+				if(itm.getItemname().equals(iname))
+				{
+					cart.remove(itm);
+					break;
+				}
+			}
+	}
+	if(cart.size()>0)
+	{
+	%>
+		<h1> Cart Contents</h1>
+		<table border=1>
+		<tr>
+		<th> Item Name</th>
+		<th> Price</th>
+		<th> Quantity</th>
+		<th>Total</th>
+		</tr>
+		<%
+			double sum=0;
+			for(int i=0;i<cart.size();i++)
+			{
+				item itm=cart.get(i);
+				%>
+				<tr>
+				<td><%= itm.getItemname()%></td>
+				<td><%= itm.getPrice()%></td>
+				<td><%= itm.getQty()%></td>
+				<td><%=itm.getPrice()*itm.getQty() %></td>
+				</tr>
+				<%
+			sum=sum+itm.getPrice()*itm.getQty();
+			}
+		%>
+			<tr>
+			<td colspan=3>Grand Total</td>
+			<td><%=sum %></td>
+			</tr>
+		<% 			
+		}
+	%>
+</table>
+</body>
+
+Item.java
+public class item {
+    String Itemname;
+    int Qty;
+    double price;
+
+    public item(String Itemname, int Qty, double price) {
+        this.Itemname = Itemname;
+        this.Qty = Qty;
+        this.price = price;
+    }
+
+    public String getItemname() {
+        return Itemname;
+    }
+
+    public void setItemname(String Itemname) {
+        this.Itemname = Itemname;
+    }
+
+    public int getQty() {
+        return Qty;
+    }
+
+    public void setQty(int Qty) {
+        this.Qty = Qty;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) { this.price = price; }   }
+ 
+
+Index.html
+<html>
+    <head>
+        <title>Download Demo</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <a href="Download_file?filename=myfile.txt">Download</a>
+    </body>
+</html>
+
+Download.java
+package com;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.FileInputStream;
+import java.io.OutputStream;
+
+@WebServlet(name = "Download_file", urlPatterns = {"/Download_file"})
+public class Download_file extends HttpServlet {
+
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        String fname=request.getParameter("filename");
+        
+        response.setContentType("text/plain;charset=UTF-8");
+        
+        response.setHeader("Content-Disposition","attachment;filename=\""+fname+"\"");
+        
+        OutputStream os=response.getOutputStream();
+        
+        FileInputStream fis = new FileInputStream("D:\\Adv_Java_BCA23041\\A8\\" + fname);
+        
+        int i;
+        while((i=fis.read())!=-1)
+        {
+            os.write(i);
+        }
+        fis.close();
+        os.close();
+        try (PrintWriter out = response.getWriter()) {
+            /* TODO output your page here. You may use following sample code. */
+            out.println("<!DOCTYPE html>");
+            out.println("<html>");
+            out.println("<head>");
+            out.println("<title>Servlet Download_file</title>");
+            out.println("</head>");
+            out.println("<body>");
+            out.println("<h1>Servlet Download_file at " + request.getContextPath() + "</h1>");
+            out.println("</body>");
+            out.println("</html>");
+        }
+    }
+
+
+
+
+ 
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class B1 {
+
+    static Connection con;
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            con = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3307/phpdb",
+                    "root",
+                    "");
+
+            int ch;
+
+            do {
+                System.out.println("\n------Main Menu------");
+                System.out.println("1.Add New Student");
+                System.out.println("2.Delete Student Record");
+                System.out.println("3.Update Student Record");
+                System.out.println("4.Search Student");
+                System.out.println("5.Display Data");
+                System.out.println("6.Exit");
+                System.out.print("Enter your choice: ");
+
+                ch = sc.nextInt();
+
+                switch (ch) {
+
+                    case 1:
+                        addStudent();
+                        break;
+
+                    case 2:
+                        deleteStudent();
+                        break;
+
+                    case 3:
+                        updateStudent();
+                        break;
+
+                    case 4:
+                        searchStudent();
+                        break;
+
+                    case 5:
+                        display();
+                        break;
+
+                    case 6:
+                        System.out.println("Exiting.....");
+                        break;
+
+                    default:
+                        System.out.println("Invalid Choice");
+                }
+
+            } while (ch != 6);
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // ADD STUDENT
+    static void addStudent() {
+
+        try {
+
+            System.out.print("Enter Reg No: ");
+            int rno = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter DOB(YYYY-MM-DD): ");
+            Date dob = Date.valueOf(sc.next());
+
+            sc.nextLine();
+
+            System.out.print("Enter Address: ");
+            String address = sc.nextLine();
+
+            System.out.print("Enter Class: ");
+            String stclass = sc.nextLine();
+
+            System.out.print("Enter Course: ");
+            String course = sc.nextLine();
+
+            PreparedStatement pst = con.prepareStatement(
+                    "INSERT INTO Student VALUES(?,?,?,?,?,?)");
+
+            pst.setInt(1, rno);
+            pst.setString(2, name);
+            pst.setDate(3, dob);
+            pst.setString(4, address);
+            pst.setString(5, stclass);
+            pst.setString(6, course);
+
+            pst.executeUpdate();
+
+            System.out.println("Student added successfully.");
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // DELETE STUDENT
+    static void deleteStudent() {
+
+        try {
+
+            System.out.print("Enter Reg No to Delete: ");
+            int rno = sc.nextInt();
+
+            PreparedStatement pst = con.prepareStatement(
+                    "DELETE FROM Student WHERE StRegNo=?");
+
+            pst.setInt(1, rno);
+
+            int rows = pst.executeUpdate();
+
+            if (rows > 0)
+                System.out.println("Record Deleted.");
+            else
+                System.out.println("Student Not Found.");
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // UPDATE STUDENT
+    static void updateStudent() {
+
+        try {
+
+            System.out.print("Enter Reg No: ");
+            int rno = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter New Address: ");
+            String address = sc.nextLine();
+
+            PreparedStatement pst = con.prepareStatement(
+                    "UPDATE Student SET StAddress=? WHERE StRegNo=?");
+
+            pst.setString(1, address);
+            pst.setInt(2, rno);
+
+            int rows = pst.executeUpdate();
+
+            if (rows > 0)
+                System.out.println("Record Updated.");
+            else
+                System.out.println("Student Not Found.");
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // SEARCH STUDENT
+    static void searchStudent() {
+
+        try {
+
+            System.out.print("Enter Reg No: ");
+            int rno = sc.nextInt();
+
+            PreparedStatement pst = con.prepareStatement(
+                    "SELECT * FROM Student WHERE StRegNo=?");
+
+            pst.setInt(1, rno);
+
+            ResultSet rs = pst.executeQuery();
+
+            if (rs.next()) {
+
+                System.out.println(
+                        rs.getInt(1) + "\t" +
+                        rs.getString(2) + "\t" +
+                        rs.getDate(3) + "\t" +
+                        rs.getString(4) + "\t" +
+                        rs.getString(5) + "\t" +
+                        rs.getString(6));
+
+            } else {
+                System.out.println("Student Not Found.");
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // DISPLAY ALL
+    static void display() {
+
+        try {
+
+            Statement st = con.createStatement();
+
+            ResultSet rs = st.executeQuery("SELECT * FROM Student");
+
+            System.out.println("Student Details:");
+            System.out.println("RegNo\tName\tDOB\t\tAddress\tClass\tCourse");
+
+            while (rs.next()) {
+
+                System.out.println(
+                        rs.getInt(1) + "\t" +
+                        rs.getString(2) + "\t" +
+                        rs.getDate(3) + "\t" +
+                        rs.getString(4) + "\t" +
+                        rs.getString(5) + "\t" +
+                        rs.getString(6));
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+
+
+
+
+
+
+ 
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class B2 {
+
+    static Connection con;
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        try {
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            con = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3307/phpdb",
+                    "root",
+                    "");
+
+            int choice;
+
+            do {
+
+                System.out.println("\n******** BANK MENU ********");
+                System.out.println("1. Add New Account");
+                System.out.println("2. Amount Deposit");
+                System.out.println("3. Amount Withdrawal");
+                System.out.println("4. Display All");
+                System.out.println("5. Exit");
+
+                System.out.print("Enter your choice: ");
+                choice = sc.nextInt();
+
+                switch (choice) {
+
+                    case 1:
+                        addAccount();
+                        break;
+
+                    case 2:
+                        depositAmount();
+                        break;
+
+                    case 3:
+                        withdrawAmount();
+                        break;
+
+                    case 4:
+                        displayAll();
+                        break;
+
+                    case 5:
+                        System.out.println("Exiting program...");
+                        break;
+
+                    default:
+                        System.out.println("Invalid Choice");
+                }
+
+            } while (choice != 5);
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // ADD ACCOUNT
+    static void addAccount() {
+
+        try {
+
+            System.out.print("Enter Account Number: ");
+            int accNo = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter Account Holder Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter Address: ");
+            String address = sc.nextLine();
+
+            System.out.print("Enter Initial Balance: ");
+            double balance = sc.nextDouble();
+
+            if (balance < 500) {
+                System.out.println("Minimum balance should be Rs.500");
+                return;
+            }
+
+            PreparedStatement pst = con.prepareStatement(
+                    "INSERT INTO Bank VALUES(?,?,?,?)");
+
+            pst.setInt(1, accNo);
+            pst.setString(2, name);
+            pst.setString(3, address);
+            pst.setDouble(4, balance);
+
+            pst.executeUpdate();
+
+            System.out.println("Account Added Successfully.");
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // DEPOSIT
+    static void depositAmount() {
+
+        try {
+
+            System.out.print("Enter Account Number: ");
+            int accNo = sc.nextInt();
+
+            System.out.print("Enter Deposit Amount: ");
+            double deposit = sc.nextDouble();
+
+            PreparedStatement pst1 = con.prepareStatement(
+                    "SELECT BALANCE FROM Bank WHERE ACC_NO=?");
+
+            pst1.setInt(1, accNo);
+
+            ResultSet rs = pst1.executeQuery();
+
+            if (rs.next()) {
+
+                double balance = rs.getDouble(1);
+
+                balance = balance + deposit;
+
+                PreparedStatement pst2 = con.prepareStatement(
+                        "UPDATE Bank SET BALANCE=? WHERE ACC_NO=?");
+
+                pst2.setDouble(1, balance);
+                pst2.setInt(2, accNo);
+
+                pst2.executeUpdate();
+
+                System.out.println("Amount Deposited Successfully.");
+                System.out.println("New Balance = Rs." + balance);
+
+            } else {
+                System.out.println("Account Not Found.");
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // WITHDRAW
+    static void withdrawAmount() {
+
+        try {
+
+            System.out.print("Enter Account Number: ");
+            int accNo = sc.nextInt();
+
+            System.out.print("Enter Withdrawal Amount: ");
+            double withdraw = sc.nextDouble();
+
+            PreparedStatement pst1 = con.prepareStatement(
+                    "SELECT BALANCE FROM Bank WHERE ACC_NO=?");
+
+            pst1.setInt(1, accNo);
+
+            ResultSet rs = pst1.executeQuery();
+
+            if (rs.next()) {
+
+                double balance = rs.getDouble(1);
+
+                if ((balance - withdraw) < 500) {
+
+                    System.out.println(
+                            "Minimum balance of Rs.500 must be maintained.");
+
+                    return;
+                }
+
+                balance = balance - withdraw;
+
+                PreparedStatement pst2 = con.prepareStatement(
+                        "UPDATE Bank SET BALANCE=? WHERE ACC_NO=?");
+
+                pst2.setDouble(1, balance);
+                pst2.setInt(2, accNo);
+
+                pst2.executeUpdate();
+
+                System.out.println("Amount Withdrawn Successfully.");
+                System.out.println("Remaining Balance = Rs." + balance);
+
+            } else {
+                System.out.println("Account Not Found.");
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    // DISPLAY
+    static void displayAll() {
+
+        try {
+
+            Statement st = con.createStatement();
+
+            ResultSet rs = st.executeQuery("SELECT * FROM Bank");
+
+            System.out.println("\n******** BANK DETAILS ********");
+            System.out.println("ACC_NO\tACC_NAME\tACC_ADDRESS\tBALANCE");
+
+            while (rs.next()) {
+
+                System.out.println(
+                        rs.getInt(1) + "\t" +
+                        rs.getString(2) + "\t" +
+                        rs.getString(3) + "\t" +
+                        rs.getDouble(4));
+            }
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+ 
+
+TaxInterface.java
+import java.rmi.RemoteException;
+import java.rmi.Remote;
+public interface TaxInterface  extends Remote{
+    public double computeTax(double amount) throws RemoteException;
+}
+
+Calc_tax.java
+import java.rmi.RemoteException;
+import java.rmi.Remote;
+import java.rmi.server.UnicastRemoteObject;
+public class Calc_Tax extends UnicastRemoteObject implements TaxInterface {
+    public Calc_Tax() throws RemoteException
+    {
+        super();
+    }
+    public double computeTax(double amount) throws RemoteException
+    {
+        double tax=0;
+        if(amount<=300000)
+            tax=0;
+        else if(amount<=600000) 
+            tax=(amount-300000)*0.05;
+        else if(amount<=900000) 
+            tax=15000+(amount-600000)*0.1;
+        else if(amount<=1200000) 
+            tax=45000+(amount-900000)*0.15;
+         else if(amount<=1500000) 
+            tax=90000+(amount-1200000)*0.2;
+        else
+             tax=90000+60000+(amount-1500000)*0.3;
+        return tax;
+    }
+}
+
+Taxserver.java
+import java.rmi.RemoteException;
+import java.rmi.registry.Registry;
+import java.rmi.registry.LocateRegistry;
+public class TaxServer {
+    public static void main(String args[])
+    {
+        try{
+            Registry rg=LocateRegistry.createRegistry(33323);
+            TaxInterface obj=new Calc_Tax();
+            rg.rebind("TaxServer",obj);
+            System.out.println("Tax server is running...");
+        }
+        catch(RemoteException e)
+        {
+            System.out.print(e.toString());
+        }
+    }
+}
+
+TaxClient.java
+import java.util.*;
+import java.rmi.registry.Registry;
+import java.rmi.registry.LocateRegistry;
+public class TaxClient 
+{
+    public static void main(String args[]) throws Exception
+    {
+        Registry rg=LocateRegistry.getRegistry("localhost",33323);
+        TaxInterface tx=(TaxInterface)rg.lookup("TaxServer");
+        
+        Scanner data=new Scanner(System.in);
+        String wish="Y";
+        double amt;
+        
+        while(wish.equalsIgnoreCase("Y"))
+        {
+            System.out.println("Enter total amount:");
+            amt=data.nextDouble();
+            
+            System.out.println("Tax amount is="+tx.computeTax(amt));
+            
+            System.out.println("Enter your wish - Y/N");
+            wish=data.next();
+        }
+        
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+Interface - InterestInterface
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+public interface InterestInterface extends Remote {
+    double calculateSI(double p, double r, double t) throws RemoteException;
+}
+
+Implementation – Calc_Interest 
+import java.rmi.server.UnicastRemoteObject;
+import java.rmi.RemoteException;
+
+//Servant Program
+public class Calc_Interest extends UnicastRemoteObject  implements InterestInterface {
+    protected Calc_Interest() throws RemoteException {
+        super();
+    }
+
+    public double calculateSI(double p, double r, double t) throws RemoteException
+    {
+        return (p * r * t) / 100;
+    }
+}
+
+Server Program – public class InterestServer 
+
+import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+
+public class InterestServer {
+    public static void main(String[] args) {
+        try {
+            Registry registry = LocateRegistry.createRegistry(1089);
+            InterestInterface obj = new Calc_Interest();
+            registry.rebind("Simple_Interest", obj);
+            System.out.println("Simple Interest Server is running...");
+        } 
+catch (RemoteException e) {
+            System.out.println(e.toString());
+        }
+    }
+}
+Client Program – InterestClient
+
+import java.rmi.NotBoundException;
+import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+
+public class InterestClient {
+    public static void main(String[] args) {
+    
+        try {
+            	Registry registry = LocateRegistry.getRegistry("localhost", 1089);
+InterestInterface si = (InterestInterface) registry.lookup("Simple_Interest");
+    
+   	if (args.length < 3) {
+        		System.out.println("Please provide 3 arguments: principal rate time");
+        		return;
+    	}
+                
+                double p=Double.parseDouble(args[0]);
+                double r=Double.parseDouble(args[1]);
+                double t=Double.parseDouble(args[2]);
+                double result=si.calculateSI(p, r, t);
+                System.out.println("Simple Interest = " + result);
+
+        } 
+catch (NotBoundException | RemoteException e) {
+            	System.out.println(e.toString());
+        }
+    }
+}
+
+
+Steps for Execution
+1.	Right click on your ProjectName in Project Explorer and select Properties
+2.	Select Run
+3.	Change the Main class as your clientProgramName. (By default it will be the server). 
+4.	In arguments supply the values – Principal, rate and time separated by space
+Eg. 	5000 2 4
+5.	Close the Properties window.
+6.	Run the Server Program. (Right click and choose Run File) (Server running message will appear)
+7.	Switch to Client Program and click on the Run Tool (the green arrow mark) in the tool bar.
+Or
+	Select your Project and click on Run Tool(the green arrow mark)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+Index
+<html>
+    <head>
+        <title>Student detail</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h2>Enter Student Details</h2><!-- comment -->
+        <form method="post" action="firstpage.jsp">
+            <table>
+                <tr>
+                    <td>Registration Number:</td>
+                    <td><input type="text" name="rno" ></td>
+                </tr>
+                <tr>
+                    <td>Student Name:</td>
+                    <td><input type="text" name="name" ></td>
+                </tr>
+                <tr>
+                    <td>Course:</td>
+                    <td><input type="text" name="crs" ></td>
+                </tr>
+                <tr>
+                    <td>Semister:</td>
+                    <td><input type="text" name="sem" ></td>
+                </tr>
+                <tr>
+                <td><input type="submit" name="sub_btn" value="Register"></td></tr>
+            </table>
+        </form>
+    </body>
+</html>
+
+Student.java
+public class Student {
+    private String rno,name,course,semister;
+
+    public Student() {
+    }
+
+    public String getRno() {
+        return rno;
+    }
+
+    public void setRno(String rno) {
+        this.rno = rno;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
+    }
+
+    public String getSemister() {
+        return semister;
+    }
+
+    public void setSemister(String semister) {
+        this.semister = semister;
+    }
+    
+}
+
+Firstpage.jsp
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>First Page</title>
+    </head>
+    <body>
+        <h1>Student Details Saved</h1>
+        <jsp:useBean id="obj" class="com.Student" scope="session"/>
+        <jsp:setProperty name="obj" property="rno" value="${param.rno}"/>
+        <jsp:setProperty name="obj" property="name" value="${param.name}"/>
+        <jsp:setProperty name="obj" property="course" value="${param.crs}"/>
+        <jsp:setProperty name="obj" property="semister" value="${param.sem}"/>
+        <h2><a href="ViewData.jsp">View Data</a></h2>
+    </body>
+</html>
+
+Viewdata.jsp
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="com.Student"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>JSP Page</title>
+    </head>
+    <body>
+        <h1>***Student Details***</h1>
+        <jsp:useBean id="obj" class="com.Student" scope="session"/>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <th align="left">Student Reg No:</th><!-- comment -->
+                <td><%=obj.getRno() %></td>
+            </tr>
+             <tr>
+                <th align="left">Student Reg Name:</th><!-- comment -->
+                <td><%=obj.getName()%></td>
+            </tr>
+             <tr>
+                <th align="left">Student Course:</th><!-- comment -->
+                <td><%=obj.getCourse()%></td>
+            </tr>
+             <tr>
+                <th align="left">Student Semister:</th><!-- comment -->
+                <td><%=obj.getSemister() %></td>
+            </tr>
+        </table>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+B7
+import java.util.*;
+
+class B7 {
+
+    public static void main(String[] args) {
+
+        LinkedList<Integer> list = new LinkedList<Integer>();
+        Scanner sc = new Scanner(System.in);
+
+        char choice;
+        int pos, n, num, fpos, spos;
+
+        do {
+
+            System.out.println("\nMenu");
+            System.out.println("a. Insert some Elements");
+            System.out.println("b. Swap Elements");
+            System.out.println("c. Iterate List in Reverse");
+            System.out.println("d. Compare Two Lists");
+            System.out.println("e. Convert Array to List");
+            System.out.println("x. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.next().toLowerCase().charAt(0);
+
+            switch (choice) {
+
+                // INSERT
+                case 'a':
+
+                    System.out.print("Enter Position: ");
+                    pos = sc.nextInt();
+
+                    if (pos < 0 || pos > list.size()) {
+                        System.out.println("Invalid Position");
+                        break;
+                    }
+
+                    System.out.print("Enter Number of Elements: ");
+                    n = sc.nextInt();
+
+                    System.out.println("Enter Elements:");
+
+                    for (int i = 0; i < n; i++) {
+
+                        num = sc.nextInt();
+                        list.add(pos + i, num);
+                    }
+
+                    System.out.println("Elements Added Successfully");
+                    System.out.println("List = " + list);
+
+                    break;
+
+                // SWAP
+                case 'b':
+
+                    System.out.println("Current List = " + list);
+
+                    System.out.print("Enter First Position: ");
+                    fpos = sc.nextInt();
+
+                    System.out.print("Enter Second Position: ");
+                    spos = sc.nextInt();
+
+                    if (fpos < 0 || spos < 0 ||
+                        fpos >= list.size() || spos >= list.size()) {
+
+                        System.out.println("Invalid Positions");
+
+                    } else {
+
+                        int temp = list.get(fpos);
+
+                        list.set(fpos, list.get(spos));
+                        list.set(spos, temp);
+
+                        System.out.println("Elements Swapped");
+                        System.out.println("List = " + list);
+                    }
+
+                    break;
+
+                // REVERSE
+                case 'c':
+
+                    System.out.println("Original List = " + list);
+
+                    System.out.println("Reverse List:");
+
+                    Iterator<Integer> itr = list.descendingIterator();
+
+                    while (itr.hasNext()) {
+                        System.out.print(itr.next() + " ");
+                    }
+
+                    System.out.println();
+
+                    break;
+
+                // COMPARE
+                case 'd':
+
+                    LinkedList<Integer> list2 =
+                            new LinkedList<Integer>(list);
+
+                    if (list.equals(list2))
+                        System.out.println("Lists are Equal");
+                    else
+                        System.out.println("Lists are Not Equal");
+
+                    break;
+
+                // ARRAYLIST
+                case 'e':
+
+                    ArrayList<Integer> alist =
+                            new ArrayList<Integer>(list);
+
+                    System.out.println("Array List:");
+                    System.out.println(alist);
+
+                    break;
+
+                // EXIT
+                case 'x':
+
+                    System.out.println("Quitting...");
+                    break;
+
+                default:
+
+                    System.out.println("Wrong Choice");
+            }
+
+        } while (choice != 'x');
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+StModule
+public class StudentModule {
+    private String sname;
+    private int rno,m1,m2,m3;
+
+    public StudentModule(String sname, int rno, int m1, int m2, int m3) {
+        this.sname = sname;
+        this.rno = rno;
+        this.m1 = m1;
+        this.m2 = m2;
+        this.m3 = m3;
+    }
+
+    public String getSname() {
+        return sname;
+    }
+
+    public void setSname(String sname) {
+        this.sname = sname;
+    }
+
+    public int getRno() {
+        return rno;
+    }
+
+    public void setRno(int rno) {
+        this.rno = rno;
+    }
+
+    public int getM1() {
+        return m1;
+    }
+
+    public void setM1(int m1) {
+        this.m1 = m1;
+    }
+
+    public int getM2() {
+        return m2;
+    }
+
+    public void setM2(int m2) {
+        this.m2 = m2;
+    }
+
+    public int getM3() {
+        return m3;
+    }
+
+    public void setM3(int m3) {
+        this.m3 = m3;
+    }
+    
+    public double getAvg()
+    {
+        double avg=(m1+m2+m3)/3;
+        return avg; 
+    }
+    
+    public String getGrade()
+    {
+        String grd="";
+        double avg=getAvg();
+        if(avg>90)
+            grd="A";
+        else if(avg>=80)
+            grd="B";
+        else if(avg>=70)
+            grd="C";
+        else if(avg>=60)
+            grd="D";
+        else
+            grd="E";
+        return grd;
+    }
+}
+
+StView
+public class StudentView {
+    public void showResult(String nm,int rno,int m1,int m2,int m3,double avg,String grd)
+    {
+        System.out.println("Name\tRollNo\tMark-1\tMark-2\tMark-3\tAverage\tGrade");
+        System.out.println(nm+"\t"+rno+"\t"+m1+"\t"+m2+"\t"+m3+"\t"+avg+"\t"+grd);
+    }
+}
+
+StController
+public class StudentController {
+    private StudentModule model;
+    private StudentView view;
+    
+    public StudentController(StudentModule model, StudentView view)
+    {
+        this.model=model;
+        this.view=view;
+    }
+    
+    public void updateView()
+    {
+        view.showResult(model.getSname(),model.getRno(),model.getM1(),model.getM2(),model.getM3(),model.getAvg(),model.getGrade());
+    }
+}
+
+MVCApplication
+import java.util.*;
+public class MVCApplication {
+
+    public static void main(String[] args) {
+        int rno,m1,m2,m3;
+        String name;
+        
+        Scanner data=new Scanner(System.in);
+        
+        System.out.println("Enter roll no:");
+        rno=data.nextInt();
+        data.nextLine();
+        
+        System.out.println("Enter name:");
+        name=data.nextLine();
+        
+        System.out.println("Enter marks in 3 subjects:");
+        m1=data.nextInt();
+        m2=data.nextInt();
+        m3=data.nextInt();
+        
+        StudentModule sm=new StudentModule(name,rno,m1,m2,m3);
+        StudentView sv=new StudentView();
+        StudentController sc=new StudentController(sm,sv);
+        
+        sc.updateView();
+    }
+}
